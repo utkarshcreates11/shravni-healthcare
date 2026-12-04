@@ -1,75 +1,19 @@
-import { FormEvent } from "react";
-import { ArrowDown, ArrowRight, Accessibility, Activity, BedDouble, CalendarDays, Check, Clock3, Facebook, HeartPulse, Instagram, Mail, MapPin, Menu, Phone, Quote, ShieldCheck, Stethoscope, Syringe, X } from "lucide-react";
-import { useState } from "react";
+// Update this page (the content is just a fallback if you fail to update the page)
 
-const phone = "+919044777545";
-const address = "3612, Abhirahnpur, Main Sitapur Road, Near Daliganj Crossing, Daliganj, Lucknow, Uttar Pradesh - 226020";
-const mapUrl = "https://www.google.com/maps/search/?api=1&query=Shravni+Healthcare%2C+3612+Abhirahnpur%2C+Main+Sitapur+Road%2C+Daliganj%2C+Lucknow+226020";
-const doctors = [
-  { name: "Dr. Madhulika Pandey", role: "Gynecology & Obstetrics", detail: "Maternity care, childbirth and laparoscopic gynecological procedures." },
-  { name: "Dr. Prashant Pandey", role: "General Surgeon", detail: "General, oral and head & neck surgical care.", education: "MBBS, MS in General Surgery" },
-  { name: "Dr. P.N. Singh", role: "Consultant Surgical Oncologist", detail: "Specialist onco-surgical care.", education: "MBBS, MS, MCh", experience: "27 years of clinical experience" },
-  { name: "Dr. Anoop Kumar Jaiswal", role: "Consultant Neurosurgeon", detail: "Brain and spine surgeries, trauma and nerve disorders.", education: "MBBS, MS in General Surgery, MCh in Neurosurgery (KGMU, Lucknow)", experience: "14–18 years of medical and surgical experience" },
-];
-const departments = ["Gynecology & Obstetrics", "General Surgery", "Pediatrics", "Orthopedics", "Oncology", "General Medicine", "Dentistry", "Laparoscopic Surgery", "Neurosurgery"];
-const reviews = [
-  { name: "Vivek Diwedi", text: "Super clean hospital with modern facilities and humble staff with a team of well qualified doctors." },
-  { name: "Vaibhav Mishra", text: "Personal experience is very good." },
-  { name: "Deepak Upadhyay", text: "Doctor's and all relative staffs are very cooperative. Nice experience." },
-];
+import { MadeWithDyad } from "@/components/made-with-dyad";
 
-function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>;
-}
+const Index = () => {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
+        <p className="text-xl text-gray-600">
+          Start building your amazing project here!
+        </p>
+      </div>
+      <MadeWithDyad />
+    </div>
+  );
+};
 
-export default function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const submitAppointment = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const message = `Hello Shravni Healthcare, I would like to book an appointment.%0AName: ${encodeURIComponent(String(form.get("name")))}%0APhone: ${encodeURIComponent(String(form.get("phone")))}%0ADate: ${encodeURIComponent(String(form.get("date")))}%0ADetails: ${encodeURIComponent(String(form.get("details") || "Not provided"))}`;
-    window.open(`https://wa.me/${phone.replace("+", "")}?text=${message}`, "_blank", "noopener,noreferrer");
-    setSent(true);
-    event.currentTarget.reset();
-  };
-  return <div className="site-shell">
-    <div className="topline"><div className="container topline-inner"><span><Clock3 size={14}/> Emergency & inpatient care, 24 hours a day</span><a href={`tel:${phone}`}><Phone size={14}/> Emergency: +91 90447 77545</a></div></div>
-    <header className="header"><div className="container nav-wrap">
-      <a className="brand" href="#home" aria-label="Shravni Healthcare home"><img src="/shravni-logo.png" alt="Shravni Healthcare logo"/><span><b>Shravni</b><small>HEALTHCARE</small></span></a>
-      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-      <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-        {[['Care', '#care'], ['Specialists', '#specialists'], ['Facilities', '#facilities'], ['Reviews', '#reviews'], ['Contact', '#contact']].map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href="#appointment" onClick={() => setMenuOpen(false)}>Book appointment <ArrowRight size={15}/></a>
-      </nav>
-    </div></header>
-
-    <main>
-      <section className="hero" id="home"><div className="hero-image"/><div className="hero-shade"/><div className="container hero-content">
-        <div className="hero-copy"><span className="hero-kicker"><span className="live-dot"/> YOUR HEALTH, OUR COMMITMENT</span><h1>Care that’s here<br/>for <em>every moment.</em></h1><p>Compassionate, round-the-clock hospital care for you and your family in the heart of Lucknow.</p><div className="hero-actions"><a href="#appointment" className="button button-gold">Book an appointment <ArrowRight size={17}/></a><a href={`tel:${phone}`} className="button button-outline"><Phone size={16}/> Call us now</a></div>
-          <div className="hero-points"><span><Check/> 24/7 emergency care</span><span><Check/> 49 beds, 10 ICU</span><span><Check/> Wheelchair accessible</span></div>
-        </div>
-        <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={16}/></a>
-      </div><div className="hero-stats"><div><b>24<span>/7</span></b><small>CARE & SUPPORT</small></div><i/><div><b>49</b><small>HOSPITAL BEDS</small></div><i/><div><b>10</b><small>ICU BEDS</small></div></div></section>
-
-      <section className="intro section-pad" id="about"><div className="container intro-grid"><div className="intro-photo"><img src="/hospital-front.png" alt="Shravni Healthcare hospital exterior"/><div className="photo-label"><span className="live-dot"/> OPEN EVERY DAY, ALL DAY</div></div><div className="intro-copy"><span className="eyebrow">WELCOME TO SHRAVNI</span><h2>Advanced care.<br/><em>A human touch.</em></h2><p>At Shravni Healthcare, we bring skilled specialists, modern facilities and attentive care together—so you and your loved ones feel supported at every step.</p><div className="intro-facts"><div><span className="fact-icon"><BedDouble/></span><span><b>49-bed hospital</b><small>Including 10 dedicated ICU beds</small></span></div><div><span className="fact-icon"><Accessibility/></span><span><b>Accessible by design</b><small>Wheelchair-accessible entrance</small></span></div><div><span className="fact-icon"><Activity/></span><span><b>Always here for you</b><small>Emergency & inpatient care, 24/7</small></span></div></div></div></div></section>
-
-      <section className="care section-pad" id="care"><div className="container"><SectionTitle eyebrow="CARE UNDER ONE ROOF" title="Here for every health need" text="A dedicated team and a wide range of specialties, all working around your wellbeing."/><div className="department-grid">{departments.map((item, i) => <div className="department" key={item}><span className="department-icon">{i % 3 === 0 ? <HeartPulse/> : i % 3 === 1 ? <Stethoscope/> : <Activity/>}</span><b>{item}</b><ArrowRight className="dept-arrow" size={16}/></div>)}</div>
-        <div className="treatment-row"><div className="treatment-heading"><span className="eyebrow">TREATMENTS & SERVICES</span><h3>Specialist care,<br/>thoughtfully delivered.</h3></div><div className="treatment-list"><span>Laparoscopic hysterectomy & gallbladder surgery</span><span>Maternity, childbirth & gynecological consultations</span><span>Cancer care, oncology surgery & thyroid management</span><span>Joint replacement & general surgical procedures</span><span>Urinary incontinence, fibroadenoma & dermatosurgery</span><span>Neurosurgery, CSF rhinorrhea repair & dental procedures</span><span>Ultrasound imaging</span></div></div></div></section>
-
-      <section className="specialists section-pad" id="specialists"><div className="container"><SectionTitle eyebrow="MEET OUR SPECIALISTS" title="Expertise you can trust" text="Experienced clinicians bringing thoughtful, focused care to every patient."/><div className="doctor-grid">{doctors.map((doctor, i) => <article className="doctor-card" key={doctor.name}><div className="doctor-top"><span className="doctor-avatar">{doctor.name.split(" ").slice(1).map(x => x[0]).join("").slice(0, 2)}</span><span className="doctor-index">0{i + 1}</span></div><h3>{doctor.name}</h3><span className="doctor-role">{doctor.role}</span><p>{doctor.detail}</p>{doctor.education && <div className="doctor-meta"><small>EDUCATION</small><span>{doctor.education}</span></div>}{doctor.experience && <div className="doctor-meta"><small>EXPERIENCE</small><span>{doctor.experience}</span></div>}</article>)}</div>
-        <div className="director-card"><div className="director-image"><img src="/director.png" alt="GK Pandey, Director of Shravni Healthcare"/></div><div className="director-copy"><span className="eyebrow">HOSPITAL LEADERSHIP</span><h3>GK Pandey</h3><b>Director</b><p>Leading hospital operations and administration with a commitment to accessible, patient-first healthcare.</p></div><div className="director-mark"><HeartPulse/></div></div></div></section>
-
-      <section className="facilities section-pad" id="facilities"><div className="container"><SectionTitle eyebrow="THOUGHTFUL FACILITIES" title="Equipped for better care" text="Modern spaces and essential technology to support safe, attentive treatment around the clock."/><div className="facility-layout"><div className="facility-photo"><img src="/operation-theatre.png" alt="Modern operation theatre at Shravni Healthcare"/><div className="image-caption"><span>01 / SURGICAL CARE</span><b>Modern operation theatre</b></div></div><div className="facility-details"><div className="facility-items"><div><span><Syringe/></span><b>Operation theatre</b></div><div><span><Activity/></span><b>ICU & anesthesia equipment</b></div><div><span><HeartPulse/></span><b>Newborn radiant heat warmer</b></div><div><span><Activity/></span><b>Ultrasound & CR machines</b></div><div><span><ShieldCheck/></span><b>On-site pathology lab</b></div></div><div className="insurance"><span className="insurance-icon"><ShieldCheck/></span><div><small>INSURANCE PARTNER</small><b>Listed with Vidal Health Insurance TPA</b></div><Check className="insurance-check"/></div></div></div><figure className="poster"><img src="/facilities-poster.png" alt="Shravni Healthcare facilities and services poster in Hindi"/><figcaption>More about our hospital facilities</figcaption></figure></div></section>
-
-      <section className="reviews section-pad" id="reviews"><div className="container"><SectionTitle eyebrow="PATIENT STORIES" title="Care remembered" text="A few kind words from people who have experienced care at Shravni."/><div className="review-grid">{reviews.map((review, i) => <article className="review-card" key={review.name}><div className="quote-mark"><Quote/></div><div className="stars">★★★★★</div><p>“{review.text}”</p><div className="review-person"><span>{review.name.split(" ").map(x => x[0]).join("").slice(0, 2)}</span><b>{review.name}<small>Patient review</small></b></div><span className="review-number">0{i + 1}</span></article>)}</div></div></section>
-
-      <section className="appointment section-pad" id="appointment"><div className="container appointment-grid"><div className="appointment-copy"><span className="eyebrow">WE’RE HERE TO HELP</span><h2>Let’s find a time<br/><em>for your care.</em></h2><p>Request an appointment in a few simple steps. Your request will open in WhatsApp so our team can confirm with you.</p><div className="appointment-note"><span><Clock3/></span><div><b>Need urgent help?</b><a href={`tel:${phone}`}>Call +91 90447 77545</a><small>Emergency and inpatient care available 24/7</small></div></div></div><form className="appointment-form" onSubmit={submitAppointment}><div className="form-heading"><span className="form-icon"><CalendarDays/></span><div><h3>Request an appointment</h3><p>Our team will be in touch to confirm.</p></div></div><label htmlFor="name">Your name <span>*</span></label><input id="name" name="name" placeholder="e.g. Aditi Sharma" required autoComplete="name"/><label htmlFor="phone">Phone number <span>*</span></label><input id="phone" name="phone" type="tel" placeholder="Your contact number" required autoComplete="tel"/><label htmlFor="date">Preferred appointment date <span>*</span></label><input id="date" name="date" type="date" required min={new Date().toISOString().split("T")[0]}/><label htmlFor="details">What would you like us to know? <small>Optional</small></label><textarea id="details" name="details" rows={3} placeholder="Share any details that may help us prepare"/><button className="button button-navy submit-button" type="submit">Continue with WhatsApp <ArrowRight size={17}/></button><small className="form-privacy"><ShieldCheck size={14}/> Your details are shared directly with our hospital team.</small>{sent && <p className="sent-message" role="status">Your WhatsApp appointment request is ready. Please send it to complete your request.</p>}</form></div></section>
-
-      <section className="contact section-pad" id="contact"><div className="container contact-grid"><div className="contact-copy"><span className="eyebrow">FIND US IN LUCKNOW</span><h2>Close by.<br/><em>Here for you.</em></h2><div className="contact-item"><span><MapPin/></span><div><small>OUR ADDRESS</small><p>{address}</p></div></div><a className="button button-gold map-button" href={mapUrl} target="_blank" rel="noreferrer">Open in Google Maps <ArrowRight size={16}/></a></div><div className="contact-card"><h3>Get in touch</h3><a href={`tel:${phone}`}><span><Phone/></span><div><small>CALL US, ANYTIME</small><b>+91 9044777545</b><small>0522-2970000</small></div><ArrowRight className="contact-arrow"/></a><a href="mailto:shravnihealthc@gmail.com"><span className="gmail-icon">M</span><div><small>EMAIL OUR TEAM</small><b>shravnihealthc@gmail.com</b></div><ArrowRight className="contact-arrow"/></a><div className="contact-hours"><Clock3/><span><b>Open every day, 24 hours</b><small>Monday through Sunday — 24 hours</small></span></div><div className="contact-hours"><Accessibility/><span><b>Wheelchair accessible</b><small>Accessible entrance available</small></span></div></div></div></section>
-    </main>
-
-    <footer className="footer"><div className="container"><div className="footer-main"><a className="brand footer-brand" href="#home"><img src="/shravni-logo.png" alt=""/><span><b>Shravni</b><small>HEALTHCARE</small></span></a><p>Compassionate care, around the clock.<br/>Proudly serving Lucknow and nearby communities.</p><div className="social-links"><a href="https://www.facebook.com/p/Shravani-Health-Care-hospital-61557706984721/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook/></a><a href="https://www.instagram.com/shravnihospital/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shravni Healthcare. All rights reserved.</span><span>3612, Abhirahnpur · Lucknow, Uttar Pradesh</span><a href="mailto:shravnihealthc@gmail.com"><Mail size={14}/> Contact us</a></div></div></footer>
-    <a href={`tel:${phone}`} className="mobile-call" aria-label="Call Shravni Healthcare"><Phone size={17}/> Call hospital</a>
-  </div>;
-}
+export default Index;
